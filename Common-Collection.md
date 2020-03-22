@@ -71,3 +71,5 @@ DiffResult<User> diff = CollectionUtils.Diff(source, target,
 ```csharp
 void ApplyDiff<T>(ICollection<T> source, DiffResult<T> diff, Func<T, T, T> update)
 ```
+
+Applies collections compare diff to another collection.
