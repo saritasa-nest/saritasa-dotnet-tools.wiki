@@ -40,7 +40,7 @@ var orderedUsers = CollectionUtils.OrderMultiple(
 );
 ```
 
-**2. ChunkSelectRange**
+**3. ChunkSelectRange**
 
 ```csharp
 IEnumerable<IQueryable<T>> ChunkSelectRange<T>(IQueryable<T> source, int chunkSize)
@@ -56,7 +56,7 @@ IEnumerable<T> ChunkSelect<T>(IQueryable<T> source, int chunkSize)
 
 Breaks a list of items into chunks of a specific size and yields `T` items. Default `chunkSize` is 1000. Also, it is available as an extension method.
 
-**4. DistinctBy**
+**5. DistinctBy**
 
 ```csharp
 IEnumerable<TSource> DistinctBy<TSource, TKey>(
@@ -67,7 +67,7 @@ IEnumerable<TSource> DistinctBy<TSource, TKey>(
 
 Returns distinct elements from a sequence by using a specified comparer delegate. Also, available as an extension method.
 
-**5. Diff**
+**6. Diff**
 
 ```csharp
 DiffResult<T> Diff<T>(
@@ -95,7 +95,7 @@ DiffResult<User> diff = CollectionUtils.Diff(source, target,
     identityComparer: (u1, u2) => u1.Id == u2.Id);
 ```
 
-**6. ApplyDiff**
+**7. ApplyDiff**
 
 ```csharp
 void ApplyDiff<T>(ICollection<T> source, DiffResult<T> diff, Func<T, T, T> update)
