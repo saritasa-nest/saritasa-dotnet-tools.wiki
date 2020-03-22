@@ -4,7 +4,7 @@ Welcome to the SaritasaTools wiki!
 - [Atomic](Common-Atomic)
 - [Collection](Common-Collection)
 - [DateTime](Common-DateTime)
-- Dictionary
+- [Dictionary](Common-Dictionary)
 - English
 - Enum
 - Flow
