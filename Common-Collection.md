@@ -11,6 +11,35 @@ IOrderedEnumerable<TSource> Order<TSource, TKey>(
 
 Sorts the elements of a sequence in ascending or descending order. `Ask` and `Desc` are SortOrder enum members. Also the method available as an extension method.
 
+**2. OrderMultiple**
+
+```csharp
+IOrderedEnumerable<TSource> OrderMultiple<TSource>(
+  IEnumerable<TSource> source,
+  ICollection<(string FieldName, ListSortDirection Order)> orderEntries,
+  params (string FieldName, Func<TSource, object> Selector)[] keySelectors)
+```
+
+Applies the order to a collection according to sorting entries and selectors. Allows making ordering in one method call. Example:
+
+```csharp
+IQueryable<User> users = new[]
+{
+    new User(1, "Doug"),
+    new User(2, "Pasha"),
+    new User(3, "Vladimir"),
+    new User(4, "Boris"),
+    new User(5, "Marina"),
+}.AsQueryable();
+ 
+var orderedUsers = CollectionUtils.OrderMultiple(
+    users,
+    OrderParsingDelegates.ParseSeparated("name:asc"),
+    ("id", u => u.Id),
+    ("name", u => u.Name)
+);
+```
+
 **2. ChunkSelectRange**
 
 ```csharp
