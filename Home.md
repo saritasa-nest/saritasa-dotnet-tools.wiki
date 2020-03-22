@@ -2,7 +2,7 @@ Welcome to the SaritasaTools wiki!
 
 ### [Common](Common)
 - [Atomic](Common-Atomic)
-- Collection
+- [Collection](Common-Collection)
 - DateTime
 - Dictionary
 - English
