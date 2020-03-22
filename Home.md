@@ -6,7 +6,7 @@ Welcome to the SaritasaTools wiki!
 - [DateTime](Common-DateTime)
 - [Dictionary](Common-Dictionary)
 - [English](Common-English)
-- Enum
+- [Enum](Common-Enum)
 - Flow
 - Guard
 - Object
