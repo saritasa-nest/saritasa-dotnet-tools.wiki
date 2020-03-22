@@ -1,10 +1,13 @@
 ### 1. GetValueOrDefault
 
 ```csharp
-TValue GetValueOrDefault<TKey, TValue>(IDictionary<TKey, TValue> target, TKey key, TValue defaultValue)
+TValue GetValueOrDefault<TKey, TValue>(
+  IDictionary<TKey, TValue> target,
+  TKey key,
+  TValue defaultValue)
 ```
 
-Tries to get the value by key. If the key is not presented in dictionary it returns `defaultValue`.
+Tries to get the value by key. If the key is not presented in the dictionary it returns `defaultValue`.
 
 ### 2. AddOrUpdate
 
