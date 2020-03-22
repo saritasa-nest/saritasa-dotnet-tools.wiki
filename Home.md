@@ -1,6 +1,6 @@
 Welcome to the SaritasaTools wiki!
 
-## [Common](Common)
+### [Common](Common)
 - [AtomicUtils](AtomicUtils)
 - Collection
 - DateTime
