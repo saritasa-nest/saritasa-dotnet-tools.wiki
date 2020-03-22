@@ -3,7 +3,7 @@ Welcome to the SaritasaTools wiki!
 ### [Common](Common)
 - [Atomic](Common-Atomic)
 - [Collection](Common-Collection)
-- DateTime
+- [DateTime](Common-DateTime)
 - Dictionary
 - English
 - Enum
