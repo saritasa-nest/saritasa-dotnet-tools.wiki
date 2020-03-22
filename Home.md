@@ -1,7 +1,7 @@
 Welcome to the SaritasaTools wiki!
 
 ### [Common](Common)
-- [AtomicUtils](AtomicUtils)
+- [Atomic](Atomic)
 - Collection
 - DateTime
 - Dictionary
@@ -9,7 +9,7 @@ Welcome to the SaritasaTools wiki!
 - Enum
 - Flow
 - Guard
-- ObjectUtils
+- Object
 - Pagination
-- SecurityUtils
-- StringUtils
+- Security
+- String
