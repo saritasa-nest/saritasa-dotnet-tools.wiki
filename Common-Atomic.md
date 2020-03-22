@@ -1,6 +1,6 @@
 Methods to performs atomic operations.
 
-**1. Swap<T>**
+### 1. Swap
 
 ```csharp
 void Swap<T>(ref T item1, ref T item2)
@@ -19,7 +19,7 @@ int a = 2, b = 5;
 AtomicUtils.Swap(ref a, ref b);
 ```
 
-**2. SafeSwap<T>**
+### 2. SafeSwap
 
 ```csharp
 void SafeSwap<T>(ref T item1, ref T item2)
@@ -27,7 +27,7 @@ void SafeSwap<T>(ref T item1, ref T item2)
 
 Swaps values of two variables. Thread-safe.
 
-**3. DoWithCAS<T>**
+### 3. DoWithCAS
 
 The thread-safe implementation CAS (Compare-And-Swap). Get the location variable from memory, perform an action on it and replace it. There are also override implementations for double and int. Here is an example of a thread-safe multiply method:
 
