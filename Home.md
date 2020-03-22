@@ -1,7 +1,7 @@
 Welcome to the SaritasaTools wiki!
 
 - [Common](Common)
-  - [AtomicUtils](CommonAtomicUtils]
+  - [AtomicUtils](CommonAtomicUtils)
   - Collection
   - DateTime
   - Dictionary
