@@ -12,4 +12,4 @@ Welcome to the SaritasaTools wiki!
 - Object
 - Pagination
 - Security
-- String
+- [String](Common-String)
