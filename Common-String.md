@@ -50,7 +50,8 @@ Join strings ignore empty ones.
 
 ```csharp
 Boolean ParseOrDefault(string target, Boolean defaultValue)
-DateTime ParseOrDefault(string target, IFormatProvider provider, DateTimeStyles styles, DateTime defaultValue)
+DateTime ParseOrDefault(string target, IFormatProvider provider, DateTimeStyles styles,
+    DateTime defaultValue)
 Decimal ParseOrDefault(string target, Decimal defaultValue)
 Int32 ParseOrDefault(string target, Int32 defaultValue)
 T ParseOrDefault<T>(string target, T defaultValue) where T : struct
@@ -61,14 +62,14 @@ T ParseOrDefault<T>(string target, Boolean ignoreCase, T defaultValue) where T :
 Sometimes when we try to convert some type from string to another one (int.Parse for example) we don’t need to know if is it possible to do that or not. Having default value, in that case, is good for us. This set of methods TryParseXDefault try to parse input value and if it is not possible to return default one.
 
 ```csharp
-// with standard library:
+// With standard library:
 int val = 0;
 if (!int.TryParse("1q", out val))
 {
     val = 1;
 }
 
-// with Saritasa extensions:
+// With Saritasa extensions:
 int val = StringUtils.ParseDefault("2q", 1); // `
 ```
 
