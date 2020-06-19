@@ -179,4 +179,4 @@ Console.WriteLine(memoizedSumInts(2, 2));
 void RaiseAll<TEventArgs>(object sender, TEventArgs e, ref EventHandler<TEventArgs> eventDelegate)
 ```
 
-Helps to raise events for all handlers. If any exception would occurs the AggregateException will be thrown.
+It helps to raise events for all handlers. If any exception would occur the AggregateException will be thrown.
