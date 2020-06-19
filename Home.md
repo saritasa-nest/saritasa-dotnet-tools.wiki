@@ -10,6 +10,6 @@ Welcome to the SaritasaTools wiki!
 - Flow
 - Guard
 - Object
-- Pagination
+- [Pagination](Common-Pagination)
 - [Security](Common-Security)
 - [String](Common-String)
