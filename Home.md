@@ -8,8 +8,7 @@ Welcome to the SaritasaTools wiki!
 - [English](Common-English)
 - [Enum](Common-Enum)
 - Flow
-- Guard
-- Object
+- [Guard](Common-Guard)
 - [Pagination](Common-Pagination)
 - [Security](Common-Security)
 - [String](Common-String)
