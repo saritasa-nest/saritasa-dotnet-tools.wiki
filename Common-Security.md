@@ -41,8 +41,8 @@ Produces 512-bit hash value of the string. The variant of SHA-2. It provides ver
 ### 6. Pbkdf2Sha1
 
 ```csharp
-byte[] Pbkdf2Sha1(string target, int numOfIterations)
-byte[] Pbkdf2Sha1(string target, byte[] salt, int numOfIterations)
+byte[] Pbkdf2Sha1(string target, int numOfIterations);
+byte[] Pbkdf2Sha1(string target, byte[] salt, int numOfIterations);
 ```
 
 Returns PBKDF2 compatible hash by using a pseudo-random number generator based on HMACSHA1. The default number of iterations is 10000.
