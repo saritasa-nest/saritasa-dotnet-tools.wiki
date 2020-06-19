@@ -3,8 +3,8 @@ Methods that affect application execution flow.
 ### 1. Retry
 
 ```csharp
-T Retry<T>(Func<T> action, RetryStrategy retryStrategy, params Type[] transientExceptions)
-Task<T> RetryAsync<T>(Func<Task<T>> action, RetryStrategy retryStrategy, CancellationToken cancellationToken, params Type[] transientExceptions)
+T Retry<T>(Func<T> action, RetryStrategy retryStrategy, params Type[] transientExceptions);
+Task<T> RetryAsync<T>(Func<Task<T>> action, RetryStrategy retryStrategy, CancellationToken cancellationToken, params Type[] transientExceptions);
 ```
 
 Provides the sync/async implementation of the retry mechanism for unreliable actions and transient conditions. Please note that having `firstFastRetry` would add an extra attempt to the total number of tries. There are the following retry strategies:
@@ -100,7 +100,7 @@ A retry strategy with backoff parameters for calculating the exponential delay b
 
 ![Exponential backoff strategy graph](https://github.com/Saritasa/SaritasaTools/blob/master/docs/common/flow-retry-expnormalized.png)
 
-It is the same as exponential backoff strategy but deltaBackoff is calculates as
+It is the same as exponential backoff strategy but deltaBackoff is calculated as
 
 ```raw
 deltaBackoff = (maxBackoff - minBackoff) / 2^(numberOfTries-1)
@@ -110,7 +110,7 @@ deltaBackoff = (maxBackoff - minBackoff) / 2^(numberOfTries-1)
 CreateCallbackRetryStrategy(RetryCallback callback)
 ```
 
-Creates wrapper delegate around “RetryCallback”. Can be used for logging or debug purpose. Please note that this delegate should be passed first when combining with RetryStrategyDelegate.
+Creates wrapper delegate around “RetryCallback”. Can be used for logging or debugging purpose. Please note that this delegate should be passed first when combining with RetryStrategyDelegate.
 
 Here are several examples of usage:
 
@@ -137,3 +137,46 @@ FlowUtils.Retry(() =>
 );
 ```
 
+### 2. Memoize
+
+```csharp
+Func<TKey, TResult> Memoize<TKey, TResult>(Func<TKey, TResult> func, CacheStrategy<TKey, TResult> strategies, IDictionary<TKey, TResult> cache)
+```
+
+Returns a memoized version of a referentially transparent function. The memoized version of the function keeps a cache of the mapping from arguments to results and, when calls with the same arguments are repeated often, has higher performance at the expense of higher memory use.
+
+The following cache strategies can be used:
+
+```csharp
+CacheStrategy<TKey, TResult> CreateMaxCountCacheStrategy<TKey, TResult>(int maxCount, int removeCount, bool purge);
+CacheStrategy<TKey, TResult> CreateMaxAgeCacheStrategy<TKey, TResult>(TimeSpan maxAge, IDictionary<TKey, DateTime> timestampsStorage);
+```
+
+Example of usage:
+
+```csharp
+    new Func<int, int>((int a) =>
+    {
+        return value; // Some processing here.
+    }),
+    FlowUtils.CreateMaxCountCacheStrategy<int, int>(maxCount: 3, removeCount: 2)
+);
+```
+
+```csharp
+
+var memoizedSumInts = Saritasa.Tools.Common.Utils.FlowUtils.Memoize(
+    new Func<int, int, int>(SumInts),
+    Saritasa.Tools.Common.Utils.FlowUtils.CreateMaxCountCacheStrategy<int, int, int>(maxCount: 30, removeCount: 5, purge: true)
+);
+
+Console.WriteLine(memoizedSumInts(2, 2));
+```
+
+### 3. RaiseAll
+
+```csharp
+void RaiseAll<TEventArgs>(object sender, TEventArgs e, ref EventHandler<TEventArgs> eventDelegate)
+```
+
+Helps to raise events for all handlers. If any exception would occurs the AggregateException will be thrown.
