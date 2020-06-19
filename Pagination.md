@@ -4,4 +4,4 @@ Simplifies pagination. The are several levels of pagination are supported:
 2. `OffsetLimitList<T>`. The developer provides base source and the subset source will be calculated for him based on offset and limit parameters. Total records count will be evaluated as well if not provided.
 3. `PagedList<T>`. The developer provides base source and subset source will be calculated for him based on-page and page size parameters. Total records count will be evaluated as well if not provided.
 
-![](docs/common/pagination.png)
+![](https://saritasa-tools.readthedocs.io/en/latest/_images/pagination.png)
