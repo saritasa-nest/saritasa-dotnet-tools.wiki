@@ -9,7 +9,7 @@ IOrderedEnumerable<TSource> Order<TSource, TKey>(
   ListSortDirection sortOrder)
 ```
 
-Sorts the elements of a sequence in ascending or descending order. `Ask` and `Desc` are SortOrder enum members. Also the method available as an extension method.
+Sorts the elements of a sequence in ascending or descending order. `Asc` and `Desc` are SortOrder enum members. Also the method available as an extension method.
 
 ### 2. OrderMultiple
 
@@ -77,7 +77,7 @@ DiffResult<T> Diff<T>(
   IComparer<T> comparer = null)
 ```
 
-Compares two collections and creates a list with items to add, remove and update based on identity equality. Example:
+Compares two collections and creates a list with items to add, remove, and update based on identity equality. Example:
 
 ```csharp
 var source = new[]
