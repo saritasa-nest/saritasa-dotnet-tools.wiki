@@ -5,5 +5,6 @@ We tried to collect such little things in one place for the ability to use it in
 ## Supported Frameworks
 
 - .NET 4.0
-- .NET Standard 2.0
 - .NET Standard 1.6
+- .NET Standard 2.0
+- .NET Standard 2.1
