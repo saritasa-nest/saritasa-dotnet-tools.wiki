@@ -11,5 +11,5 @@ Welcome to the SaritasaTools wiki!
 - Guard
 - Object
 - Pagination
-- Security
+- [Security](Common-Security)
 - [String](Common-String)
