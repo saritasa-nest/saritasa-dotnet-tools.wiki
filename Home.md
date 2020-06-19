@@ -7,7 +7,7 @@ Welcome to the SaritasaTools wiki!
 - [Dictionary](Common-Dictionary)
 - [English](Common-English)
 - [Enum](Common-Enum)
-- Flow
+- [Flow](Common-Enum)
 - [Guard](Common-Guard)
 - [Pagination](Common-Pagination)
 - [Security](Common-Security)
