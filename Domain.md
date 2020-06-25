@@ -12,6 +12,8 @@
 
 This class is designed to be raised when any validation domain exception occurs and contains a list of errors with related members (fields).
 
+### 1. MessageFormatter
+
 ```csharp
 ValidationErrorsMessageFormatter.MessageFormatter { get; set; }
     = ValidationErrorsFormatter.SummaryOrDefaultMessageFormatter
@@ -24,7 +26,7 @@ Validation message formatter that can be accessed by `Message` property. It shou
 - `GroupErrorsOrDefaultMessageFormatter`. Group messages by fields.
 - `ListErrorsOrDefaultMessageFormatter`. List error messages on separate lines.
 
-#### 1. Message
+### 1. Message
 
 ```csharp
 string Message { get; set; }
@@ -32,7 +34,7 @@ string Message { get; set; }
 
 Inherits from `Exception`. Message the describes the current error. Intended for the user.
 
-#### 2. Errors
+### 2. Errors
 
 ```csharp
 ValidationErrors Errors { get; }
@@ -58,9 +60,11 @@ static void ThrowFromObjectValidation(
 
 If the object contains validation errors the method throws an instance of `ValidationException`.
 
-### ValidtionErrors
+## ValidtionErrors
 
 The collection of key-value validation messages. Allows accumulating errors per key.
+
+### 1. SummaryKey
 
 ```csharp
 const string SummaryKey = ""
@@ -68,11 +72,15 @@ const string SummaryKey = ""
 
 Default summary validation key. Should contain the overall message.
 
+### 2. HasErrors
+
 ```csharp
 bool HasErrors { get; }
 ```
 
-Returns true<if there were any errors added.
+Returns true if there were any errors added.
+
+### 3. CreateFromObjectValidation
 
 ```csharp
 static ValidationErrors CreateFromObjectValidation(
@@ -83,11 +91,15 @@ static ValidationErrors CreateFromObjectValidation(
 
 Creates `ValidationErrors` instance from data annotation attributes.
 
+### 4. UseMetadataType
+
 ```csharp
 static bool UseMetadataType { get; set; } = false
 ```
 
 If true there will be additional check for `System.ComponentModel.DataAnnotations.MetadataTypeAttribute` and metadata type registration. Only available for .NET 4.0 and .NET 4.5.2
+
+### 5. AddError
 
 ```csharp
 void AddError(string key, string error)
@@ -96,10 +108,12 @@ void AddError(string key, string error)
 Add error to errors list for the specific key.
 
 ```csharp
-AddError(string error)
+void AddError(string error)
 ```
 
 Add a summary error.
+
+### 6. GetOneErrorDictionary
 
 ```csharp
 IDictionary<string, string> GetOneErrorDictionary()
@@ -107,11 +121,15 @@ IDictionary<string, string> GetOneErrorDictionary()
 
 Returns dictionary that contains only one first error message per member name.
 
+### 7. Merge
+
 ```csharp
 void Merge(IDictionary<string, ICollection<string>> dictionary)
 ```
 
 Merge with another errors dictionary.
+
+### 8. SummaryErrors
 
 ```csharp
 IEnumerable<string> SummaryErrors { get; }
