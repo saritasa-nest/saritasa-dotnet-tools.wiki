@@ -60,7 +60,7 @@ static void ThrowFromObjectValidation(
 
 If the object contains validation errors the method throws an instance of `ValidationException`.
 
-## ValidtionErrors
+## ValidationErrors
 
 The collection of key-value validation messages. Allows accumulating errors per key.
 
