@@ -10,5 +10,4 @@
   - [Pagination](Common-Pagination)
   - [Security](Common-Security)
   - [String](Common-String)
-
 - [Domain](Domain)
