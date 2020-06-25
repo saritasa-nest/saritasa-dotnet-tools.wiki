@@ -8,17 +8,18 @@
 - `ConflictException`. Inherits from DomainException. This indicates that the request could not be processed because of conflict in the request, such as an edit conflict between multiple simultaneous updates.
 - `ValidationException`. Inherits from DomainException. Contains the errors dictionary.
 
-## Validation Exception
+## ValidationException
 
 This class is designed to be raised when any validation domain exception occurs and contains a list of errors with related members (fields).
 
 ```csharp
-ValidationErrorsMessageFormatter.MessageFormatter { get; set; } = ValidationErrorsFormatter.SummaryOrDefaultMessageFormatter;
+ValidationErrorsMessageFormatter.MessageFormatter { get; set; }
+    = ValidationErrorsFormatter.SummaryOrDefaultMessageFormatter
 ```
 
 Validation message formatter that can be accessed by `Message` property. It should contain logic about how to get a summary string from errors dictionary. There are following formatters available in `ValidationExceptionDelegates` class:
 
-- `SummaryOrDefaultMessageFormatter`. Returns summary message if a specific key exists or default one.
+- `SummaryOrDefaultMessageFormatter`. Returns summary message if a specific key exists or defaults one.
 - `FirstErrorOrDefaultMessageFormatter`. Returns first available validation error. If no errors exist just return default message.
 - `GroupErrorsOrDefaultMessageFormatter`. Group messages by fields.
 - `ListErrorsOrDefaultMessageFormatter`. List error messages on separate lines.
@@ -27,7 +28,7 @@ Validation message formatter that can be accessed by `Message` property. It shou
 string Message { get; set; }
 ```
 
-Inherits from `Exception`. Message the describes current erros. Intended for user.
+Inherits from `Exception`. Message the describes the current error. Intended for the user.
 
 ```csharp
 ValidationErrors Errors { get; }
@@ -37,9 +38,79 @@ The dictionary of errors where the key is a member (field) name and value is a l
 
 ```json
 {
-    "": "Validation errors."
+    "": "Validation errors.",
     "Name": ["Field is required"],
     "Birthday": ["Field is required", "Birthday cannot reach 150 years."],
     "Password": ["Password should contain at least one digit."]
 }
 ```
+
+```csharp
+static void ThrowFromObjectValidation(
+    object obj,
+    IServiceProvider? serviceProvider = null,
+    IDictionary<object, object>? items = null)
+```
+
+If the object contains validation errors the method throws an instance of `ValidationException`.
+
+### ValidtionErrors
+
+The collection of key-value validation messages. Allows accumulating errors per key.
+
+```csharp
+const string SummaryKey = ""
+```
+
+Default summary validation key. Should contain the overall message.
+
+```csharp
+bool HasErrors { get; }
+```
+
+Returns true<if there were any errors added.
+
+```csharp
+static ValidationErrors CreateFromObjectValidation(
+    object obj,
+    IDictionary<object, object>? items = null,
+    IServiceProvider? serviceProvider = null)
+```
+
+Creates `ValidationErrors` instance from data annotation attributes.
+
+```csharp
+static bool UseMetadataType { get; set; } = false
+```
+
+If true there will be additional check for `System.ComponentModel.DataAnnotations.MetadataTypeAttribute` and metadata type registration. Only available for .NET 4.0 and .NET 4.5.2
+
+```csharp
+void AddError(string key, string error)
+```
+
+Add error to errors list for the specific key.
+
+```csharp
+AddError(string error)
+```
+
+Add a summary error.
+
+```csharp
+IDictionary<string, string> GetOneErrorDictionary()
+```
+
+Returns dictionary that contains only one first error message per member name.
+
+```csharp
+void Merge(IDictionary<string, ICollection<string>> dictionary)
+```
+
+Merge with another errors dictionary.
+
+```csharp
+IEnumerable<string> SummaryErrors { get; }
+```
+
+Summary errors. Returns zero enumerable if not defined.
