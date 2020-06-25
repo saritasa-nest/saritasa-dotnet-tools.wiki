@@ -12,3 +12,7 @@ Welcome to the SaritasaTools wiki!
 - [Pagination](Common-Pagination)
 - [Security](Common-Security)
 - [String](Common-String)
+
+### [Domain](Domain)
+
+### [Emails](Emails)
