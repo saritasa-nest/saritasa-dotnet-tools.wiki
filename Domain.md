@@ -24,11 +24,15 @@ Validation message formatter that can be accessed by `Message` property. It shou
 - `GroupErrorsOrDefaultMessageFormatter`. Group messages by fields.
 - `ListErrorsOrDefaultMessageFormatter`. List error messages on separate lines.
 
+#### 1. Message
+
 ```csharp
 string Message { get; set; }
 ```
 
 Inherits from `Exception`. Message the describes the current error. Intended for the user.
+
+#### 2. Errors
 
 ```csharp
 ValidationErrors Errors { get; }
