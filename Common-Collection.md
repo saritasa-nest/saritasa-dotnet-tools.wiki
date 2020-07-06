@@ -1,4 +1,4 @@
-Set of extensions related to collections (Enumerable, List, etc).
+Set of extensions related to collections (`IEnumerable`, `IList`, etc).
 
 ### 1. Order
 
@@ -102,3 +102,27 @@ void ApplyDiff<T>(ICollection<T> source, DiffResult<T> diff, Func<T, T, T> updat
 ```
 
 Applies collections compare diff to another collection.
+
+### 8. Add
+
+```csharp
+void Add<TSource>(this ICollection<TSource> target, IEnumerable<TSource> collection)
+```
+
+The extension allows adding whole enumerable collection into the target collection. This allows using object initializers like this:
+
+```csharp
+public class ClassOfCollections
+{
+    public List<int> ListOfInts { get; } = new List<int>();
+}
+
+var obj2 = new ClassOfCollections
+{
+    ListOfInts =
+    {
+        { new List<int>() { 1, 2, 3 }.Where(x => x > 0) },
+        { new int[] { 4, 5, 6 } }
+    }
+};
+```
