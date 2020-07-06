@@ -1,12 +1,12 @@
 ## Exceptions
 
-- `DomainException`. The exception indicates that something wrong happened to domain part of the application. Usually, the message can be shown to the user.
-- `CommandValidationException`. Inherits from DomainException. Contains the result of command validation against data annotation attributes.
-- `NotFoundException`. Inherits from DomainException. Usually means that the object you try to find by the specified key is not in the collection.
-- `ForbiddenException`. Inherits from DomainException. This means that the user cannot access any resource or do any operation because he has no permissions.
+- `DomainException`. The exception indicates that something wrong happened to the domain part of the application. Usually, the message can be shown to the user.
+- `CommandValidationException`. Inherits from `DomainException`. Contains the result of command validation against data annotation attributes.
+- `NotFoundException`. Inherits from `DomainException`. Usually means that the object you try to find by the specified key is not in the collection.
+- `ForbiddenException`. Inherits from `DomainException`. This means that the user cannot access any resource or do any operation because he has no permissions.
 - `UnauthorizedException`. Inherits from `DomainException`.
-- `ConflictException`. Inherits from DomainException. This indicates that the request could not be processed because of conflict in the request, such as an edit conflict between multiple simultaneous updates.
-- `ValidationException`. Inherits from DomainException. Contains the errors dictionary.
+- `ConflictException`. Inherits from `DomainException`. This indicates that the request could not be processed because of conflict in the request, such as an edit conflict between multiple simultaneous updates.
+- `ValidationException`. Inherits from `DomainException`. Contains the errors dictionary.
 
 ## ValidationException
 
@@ -32,7 +32,7 @@ Validation message formatter that can be accessed by `Message` property. It shou
 string Message { get; set; }
 ```
 
-Inherits from `Exception`. Message the describes the current error. Intended for the user.
+Inherits from `Exception`. Message that describes the current error. Intended for the user.
 
 ### 2. Errors
 
