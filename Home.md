@@ -15,4 +15,6 @@ Welcome to the SaritasaTools wiki!
 
 ### [Domain](Domain)
 
+### [Entity Framework](EF-Common)
+
 ### [Emails](Emails)
