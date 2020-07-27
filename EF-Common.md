@@ -8,6 +8,8 @@ Task<TotalCountList<T>> FromSourceAsync<T>(
   CancellationToken cancellationToken = default)
 ```
 
+Creates a list with the total count from the queryable source. The calling will evaluate the query automatically.
+
 ### 2. EFOffsetLimitListFactory
 
 ```csharp
@@ -18,6 +20,8 @@ Task<OffsetLimitList<T>> FromSourceAsync<T>(I
   CancellationToken cancellationToken = default)
 ```
 
+Creates a new list with limit and offset properties from the queryable source. The calling will evaluate the query automatically.
+
 ### 3. EFPagedListFactory
 
 ```csharp
@@ -27,6 +31,8 @@ Task<PagedList<T>> FromSourceAsync<T>(
   int pageSize,
   CancellationToken cancellationToken = default)
 ```
+
+Creates a paged list from queryable source and query source by page and page size. The calling will evaluate the query automatically.
 
 ## DbSet Extensions
 
