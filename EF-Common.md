@@ -39,7 +39,7 @@ Creates a paged list from queryable source and query source by page and page siz
 ### 1. GetAsync
 
 ```csharp
-GetAsync<TEntity>(this DbSet<TEntity> entities, params object[] keyValues);
+Task<TEntity> GetAsync<TEntity>(this DbSet<TEntity> entities, params object[] keyValues);
 Task<TEntity> GetAsync<TEntity>(this DbSet<TEntity> entities, CancellationToken cancellationToken,
   params object[] keyValues);
 ```
