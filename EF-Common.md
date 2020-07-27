@@ -34,7 +34,8 @@ Task<PagedList<T>> FromSourceAsync<T>(
 
 ```csharp
 GetAsync<TEntity>(this DbSet<TEntity> entities, params object[] keyValues);
-Task<TEntity> GetAsync<TEntity>(this DbSet<TEntity> entities, CancellationToken cancellationToken, params object[] keyValues);
+Task<TEntity> GetAsync<TEntity>(this DbSet<TEntity> entities, CancellationToken cancellationToken,
+  params object[] keyValues);
 ```
 
 Get the entity by key values. Throws `NotFoundException` if the entity not found.
