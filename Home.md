@@ -18,3 +18,5 @@ Welcome to the SaritasaTools wiki!
 ### [Entity Framework](EF-Common)
 
 ### [Emails](Emails)
+
+### [Misc](Misc)
