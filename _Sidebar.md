@@ -11,3 +11,5 @@
   - [Security](Common-Security)
   - [String](Common-String)
 - [Domain](Domain)
+- [Entity Framework](EF-Common)
+- [Emails](Emails)
