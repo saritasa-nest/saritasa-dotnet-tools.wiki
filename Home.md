@@ -20,3 +20,4 @@ Welcome to the SaritasaTools wiki!
 ### [Emails](Emails)
 
 ### [Misc](Misc)
+- [Security](Misc-Security)
