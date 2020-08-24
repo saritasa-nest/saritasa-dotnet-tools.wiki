@@ -27,7 +27,7 @@ Adds a key/value pair to the `IDictionary{TKey,TValue}` if the key does not alre
 string GetValueOrDefault(NameValueCollection target, string key, string defaultValues)
 ```
 
-Tries to get the value in `NameValueCollection`. If a value with the specified key does not exist it will return `defaultValue`. It can be used for application settings.
+Tries to get the value in `NameValueCollection`. If a value with the specified key does not exist it will return `defaultValues`. It can be used for application settings.
 
 ### 4. GetValuesOrDefault
 
