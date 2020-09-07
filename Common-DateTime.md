@@ -44,7 +44,7 @@ Returns start of the period.
 DateTime GetEndOfPeriod(DateTime target, DateTimePeriod period, CultureInfo cultureInfo = null)
 ```
 
-Returns end datetime of period.
+Returns end `DateTime` of the period.
 
 ### 7. FromUnixTimestamp
 
@@ -52,7 +52,7 @@ Returns end datetime of period.
 DateTime FromUnixTimestamp(double unixTimeStamp)
 ```
 
-Converts from UNIX timestamp to` DateTime`.
+Converts from UNIX timestamp to `DateTime`.
 
 ### 8. ToUnixTimestamp
 
