@@ -7,6 +7,7 @@
   - [Enum](Common-Enum)
   - [Flow](Common-Flow)
   - [Guard](Common-Guard)
+  - [Object](Common-Object)
   - [Pagination](Common-Pagination)
   - [Security](Common-Security)
   - [String](Common-String)
