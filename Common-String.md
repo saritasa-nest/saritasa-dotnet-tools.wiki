@@ -40,8 +40,8 @@ Capitalize the return word if the parameter is not capitalized.
 ### 5. JoinIgnoreEmpty
 
 ```csharp
-string JoinIgnoreEmpty(string separator, params string[] values)
-string JoinIgnoreEmpty(string separator, IEnumerable<string> values)
+string JoinIgnoreEmpty(string separator, params string[] values);
+string JoinIgnoreEmpty(string separator, IEnumerable<string> values);
 ```
 
 Join strings ignore empty ones.
@@ -49,13 +49,13 @@ Join strings ignore empty ones.
 ### 6. ParseOrDefault
 
 ```csharp
-Boolean ParseOrDefault(string target, Boolean defaultValue)
+Boolean ParseOrDefault(string target, Boolean defaultValue);
 DateTime ParseOrDefault(string target, IFormatProvider provider, DateTimeStyles styles,
-    DateTime defaultValue)
-Decimal ParseOrDefault(string target, Decimal defaultValue)
-Int32 ParseOrDefault(string target, Int32 defaultValue)
-T ParseOrDefault<T>(string target, T defaultValue) where T : struct
-T ParseOrDefault<T>(string target, Boolean ignoreCase, T defaultValue) where T : struct
+    DateTime defaultValue);
+Decimal ParseOrDefault(string target, Decimal defaultValue);
+Int32 ParseOrDefault(string target, Int32 defaultValue);
+T ParseOrDefault<T>(string target, T defaultValue) where T : struct;
+T ParseOrDefault<T>(string target, Boolean ignoreCase, T defaultValue) where T : struct;
 // There are more overloads...
 ```
 
@@ -70,7 +70,7 @@ if (!int.TryParse("1q", out val))
 }
 
 // With Saritasa extensions:
-int val = StringUtils.ParseDefault("2q", 1); // `
+int val = StringUtils.ParseDefault("2q", 1); // 1
 ```
 
 ### 7. ParseOrDefaultExtended
