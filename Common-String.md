@@ -59,7 +59,7 @@ T ParseOrDefault<T>(string target, Boolean ignoreCase, T defaultValue) where T :
 // There are more overloads...
 ```
 
-Sometimes when we try to convert some type from string to another one (int.Parse for example) we don’t need to know if is it possible to do that or not. Having default value, in that case, is good for us. This set of methods TryParseXDefault try to parse input value and if it is not possible to return default one.
+Sometimes when we try to convert some type from string to another one (`int.Parse` for example) we don't need to know if is it possible to do that or not. Having a default value, in that case, is good for us. This set of methods `TryParseXDefault` tries to parse input value and if it is not possible to return the default one.
 
 ```csharp
 // With standard library:
@@ -73,4 +73,12 @@ if (!int.TryParse("1q", out val))
 int val = StringUtils.ParseDefault("2q", 1); // `
 ```
 
-> There is extended behavior for boolean parse. The following values will be at `True`: `T`, `t`, `1`, `Y`, `y`. The values `F`, `f`, `0`, `N`, `n` will be parsed as `False`.
+### 7. ParseOrDefaultExtended
+
+```csharp
+Boolean ParseOrDefaultExtended(string target, Boolean defaultValue)
+```
+
+Tries to convert the target string to Boolean. If fails return the default value. The method also takes into account extended values (such as "0", "1", "Yes", "No") for conversion.
+
+> There is extended behavior for boolean parse. The following values will be as `True`: `T`, `t`, `1`, `Y`, `y`. The values `F`, `f`, `0`, `N`, `n` will be parsed as `False`.
