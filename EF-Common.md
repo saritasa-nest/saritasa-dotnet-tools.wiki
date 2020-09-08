@@ -1,6 +1,6 @@
 ## Pagination
 
-### 1. EFTotalCountListFactory
+### 1. EFTotalCountListFactory.FromSourceAsync
 
 ```csharp
 Task<TotalCountList<T>> FromSourceAsync<T>(
@@ -10,7 +10,7 @@ Task<TotalCountList<T>> FromSourceAsync<T>(
 
 Creates a list with the total count from the queryable source. The calling will evaluate the query automatically.
 
-### 2. EFOffsetLimitListFactory
+### 2. EFOffsetLimitListFactory.FromSourceAsync
 
 ```csharp
 Task<OffsetLimitList<T>> FromSourceAsync<T>(I
@@ -22,7 +22,7 @@ Task<OffsetLimitList<T>> FromSourceAsync<T>(I
 
 Creates a new list with limit and offset properties from the queryable source. The calling will evaluate the query automatically.
 
-### 3. EFPagedListFactory
+### 3. EFPagedListFactory.FromSourceAsync
 
 ```csharp
 Task<PagedList<T>> FromSourceAsync<T>(
@@ -33,6 +33,16 @@ Task<PagedList<T>> FromSourceAsync<T>(
 ```
 
 Creates a paged list from queryable source and query source by page and page size. The calling will evaluate the query automatically.
+
+### 4. EFPagedListFactory.AsOnePage
+
+```csharp
+Task<PagedList<T>> AsOnePage<T>(
+  IQueryable<T> source,
+  CancellationToken cancellationToken = default)
+```
+
+Returns collection of items as a paged list as one page.
 
 ## DbSet Extensions
 
