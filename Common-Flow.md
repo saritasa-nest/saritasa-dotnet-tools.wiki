@@ -28,7 +28,7 @@ There will be a fixed time delay between every failed action call. One of the si
 10: 00:02.03  00:18.24
 ```
 
-![Fixed strategy graph](https://github.com/Saritasa/SaritasaTools/blob/master/docs/common/flow-retry-fixed.png)
+![Fixed strategy graph](https://github.com/Saritasa/SaritasaTools/blob/master/docs/images/flow-retry-fixed.png)
 
 ```csharp
 CreateIncrementDelayRetryStrategy(int numberOfTries, TimeSpan? delay, TimeSpan? increment, bool firstFastRetry)
@@ -50,7 +50,7 @@ There will be incremented delay between every failed action call. Here is a samp
 10: 00:11.02  01:03.25
 ```
 
-![Incremental strategy graph](https://github.com/Saritasa/SaritasaTools/blob/master/docs/common/flow-retry-incremental.png)
+![Incremental strategy graph](https://github.com/Saritasa/SaritasaTools/blob/master/docs/images/flow-retry-incremental.png)
 
 ```csharp
 CreateExponentialBackoffDelayRetryStrategy(int numberOfTries, TimeSpan? minBackoff, TimeSpan? maxBackoff, TimeSpan? deltaBackoff, bool firstFastRetry, bool randomizeDeltaBackoff)
@@ -72,11 +72,11 @@ A retry strategy with backoff parameters for calculating the exponential delay b
 10: 00:35.02  03:27.26
 ```
 
-![Exponential strategy graph](https://github.com/Saritasa/SaritasaTools/blob/master/docs/common/flow-retry-exp.png)
+![Exponential strategy graph](https://github.com/Saritasa/SaritasaTools/blob/master/docs/images/flow-retry-exp.png)
 
 You can add randomization and change the delay behavior with `deltaBackoff` parameter. Make it more aggressive or optimistic. For example the same graph with delta backoff 0.2 sec:
 
-![Exponential strategy graph with optimistic deltaBackoff](https://github.com/Saritasa/SaritasaTools/blob/master/docs/common/flow-retry-exp2.png)
+![Exponential strategy graph with optimistic deltaBackoff](https://github.com/Saritasa/SaritasaTools/blob/master/docs/images/flow-retry-exp2.png)
 
 ```csharp
 CreateExponentialBackoffNormalizedDelayRetryStrategy(int numberOfTries, TimeSpan? minBackoff, TimeSpan? maxBackoff, bool firstFastRetry)
@@ -98,7 +98,7 @@ A retry strategy with backoff parameters for calculating the exponential delay b
 10: 00:35.03  01:23.61
 ```
 
-![Exponential backoff strategy graph](https://github.com/Saritasa/SaritasaTools/blob/master/docs/common/flow-retry-expnormalized.png)
+![Exponential backoff strategy graph](https://github.com/Saritasa/SaritasaTools/blob/master/docs/images/flow-retry-expnormalized.png)
 
 It is the same as exponential backoff strategy but deltaBackoff is calculated as
 
