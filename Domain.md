@@ -8,6 +8,8 @@
 - `ConflictException`. Inherits from `DomainException`. This indicates that the request could not be processed because of conflict in the request, such as an edit conflict between multiple simultaneous updates.
 - `ValidationException`. Inherits from `DomainException`. Contains the errors dictionary.
 
+![Domain Exceptions](https://github.com/Saritasa/SaritasaTools/blob/master/docs/images/domainexceptions.png)
+
 ## ValidationException
 
 This class is designed to be raised when any validation domain exception occurs and contains a list of errors with related members (fields).
