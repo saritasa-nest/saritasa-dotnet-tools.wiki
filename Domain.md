@@ -138,3 +138,11 @@ IEnumerable<string> SummaryErrors { get; }
 ```
 
 Summary errors. Returns zero enumerable if not defined.
+
+### 9.
+
+```csharp
+static ValidationErrors CreateFromErrors(string key, params string[] errors)
+```
+
+Create `ValidationErrors` object with a single key and errors.
