@@ -58,7 +58,7 @@ IAsyncEnumerable<IAsyncEnumerable<T>> ChunkSelectRangeAsync<T>(
   CancellationToken cancellationToken = default)
 ```
 
-Breaks a list of async items into chunks of a specific size.
+Breaks a list of async items into chunks of a specific size. *(Only available for .NET Standard 2.1)*
 
 ### 5. ChunkSelect
 
