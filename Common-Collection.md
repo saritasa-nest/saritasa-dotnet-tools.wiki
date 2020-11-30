@@ -48,7 +48,19 @@ IEnumerable<IQueryable<T>> ChunkSelectRange<T>(IQueryable<T> source, int chunkSi
 
 Breaks a list of items into chunks of a specific size and yields `T` items. Be aware that this method generates one additional query to get the total number of collection elements. Default `chunkSize` is 1000.
 
-### 4. ChunkSelect
+### 4. ChunkSelectRangeAsync
+
+```csharp
+IAsyncEnumerable<IAsyncEnumerable<T>> ChunkSelectRangeAsync<T>(
+  IAsyncEnumerable<T> source,
+  int chunkSize = DefaultChunkSize,
+  int skipCount = 0,
+  CancellationToken cancellationToken = default)
+```
+
+Breaks a list of async items into chunks of a specific size.
+
+### 5. ChunkSelect
 
 ```csharp
 IEnumerable<T> ChunkSelect<T>(IQueryable<T> source, int chunkSize)
@@ -56,7 +68,7 @@ IEnumerable<T> ChunkSelect<T>(IQueryable<T> source, int chunkSize)
 
 Breaks a list of items into chunks of a specific size and yields `T` items. Default `chunkSize` is 1000. Also, it is available as an extension method.
 
-### 5. DistinctBy
+### 6. DistinctBy
 
 ```csharp
 IEnumerable<TSource> DistinctBy<TSource, TKey>(
@@ -67,7 +79,7 @@ IEnumerable<TSource> DistinctBy<TSource, TKey>(
 
 Returns distinct elements from a sequence by using a specified comparer delegate. Also, available as an extension method.
 
-### 6. Diff
+### 7. Diff
 
 ```csharp
 DiffResult<T> Diff<T>(
@@ -95,7 +107,7 @@ DiffResult<User> diff = CollectionUtils.Diff(source, target,
     identityComparer: (u1, u2) => u1.Id == u2.Id);
 ```
 
-### 7. ApplyDiff
+### 8. ApplyDiff
 
 ```csharp
 void ApplyDiff<T>(ICollection<T> source, DiffResult<T> diff, Func<T, T, T> update)
@@ -103,7 +115,7 @@ void ApplyDiff<T>(ICollection<T> source, DiffResult<T> diff, Func<T, T, T> updat
 
 Applies collections compare diff to another collection.
 
-### 8. Add
+### 9. Add
 
 ```csharp
 void Add<TSource>(this ICollection<TSource> target, IEnumerable<TSource> collection)
