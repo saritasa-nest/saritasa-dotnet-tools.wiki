@@ -110,8 +110,8 @@ DiffResult<User> diff = CollectionUtils.Diff(source, target,
 ### 8. ApplyDiff
 
 ```csharp
-void ApplyDiff<T>(ICollection<T> source, DiffResult<T> diff, Func<T, T, T>? update = null)
-void ApplyDiff<T>(ICollection<T> source, DiffResult<T> diff, Action<T, T>? update = null)
+void ApplyDiff<T>(ICollection<T> source, DiffResult<T> diff, Func<T, T, T>? update = null);
+void ApplyDiff<T>(ICollection<T> source, DiffResult<T> diff, Action<T, T>? update = null);
 ```
 
 Applies collections compare diff to another collection.
@@ -122,7 +122,7 @@ Applies collections compare diff to another collection.
 void Add<TSource>(this ICollection<TSource> target, IEnumerable<TSource> collection)
 ```
 
-The extension allows adding whole enumerable collection into the target collection. This allows using object initializers like this:
+The extension allows adding the whole enumerable collection into the target collection. This allows using object initializers like this:
 
 ```csharp
 public class ClassOfCollections
