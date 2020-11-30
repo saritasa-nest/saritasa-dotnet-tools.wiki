@@ -1,4 +1,4 @@
-Set of extensions related to collections (`IEnumerable`, `IList`, etc).
+Set of extensions related to collections (`IEnumerable`, `IAsyncEnumerable`, `IList`, etc).
 
 ### 1. Order
 
