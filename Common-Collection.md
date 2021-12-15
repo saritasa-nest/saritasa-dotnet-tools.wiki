@@ -139,3 +139,11 @@ var obj2 = new ClassOfCollections
     }
 };
 ```
+
+### 10. Pairwise
+
+```csharp
+IEnumerable<(T Item1, T Item2)> Pairwise<T>(IEnumerable<T> source)
+```
+
+The method iterates thru the collection and handles 2 items at one time. For example, array `[1, 2, 3, 4]` will be transformed to `[(1, 2), (2, 3), (3, 4)]`.
