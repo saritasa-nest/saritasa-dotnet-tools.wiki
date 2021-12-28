@@ -9,7 +9,7 @@ IOrderedEnumerable<TSource> Order<TSource, TKey>(
   ListSortDirection sortOrder)
 ```
 
-Sorts the elements of a sequence in ascending or descending order. `Asc` and `Desc` are SortOrder enum members. Also the method available as an extension method.
+Sorts the elements of a sequence in ascending or descending order. `Asc` and `Desc` are SortOrder enum members. Also the method is available as an extension method.
 
 ### 2. OrderMultiple
 
@@ -20,7 +20,7 @@ IOrderedEnumerable<TSource> OrderMultiple<TSource>(
   params (string FieldName, Func<TSource, object> Selector)[] keySelectors)
 ```
 
-Applies the order to a collection according to sorting entries and selectors. Allows making ordering in one method call. Example:
+Applies the order to a collection according to sorting entries and selectors. Allows making ordering in one method call. There is an overload that accepts `IQueryable` as a source. Example:
 
 ```csharp
 IQueryable<User> users = new[]
