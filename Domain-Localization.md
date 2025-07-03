@@ -22,11 +22,8 @@ Default [Microsoft.Extensions.Localization](https://learn.microsoft.com/en-us/do
 Say, you have a following resource configuration.
 
 ```xml
-<data name="ValidationError_Generic" xml:space="preserve">
-    <value>Validation error ocurred: '{0}'</value>
-</data>
-<data name="ValidationError_RequiredEmail" xml:space="preserve">
-    <value>Email is required.</value>
+<data name="LicenseExpired_Error" xml:space="preserve">
+    <value>The license expired on {0:d}.</value>
 </data>
 ```
 
@@ -35,8 +32,8 @@ and  parameterized localized string:
 ```cs
 CultureInfo.CurrentUICulture = CultureInfo.GetCulture("en-US");
 
-var concreteMessage = localizer["ValidationError_RequiredEmail"];
-var formattedString = localizer["ValidationError_Generic", concreteMessage];
+var licenseExpiredAt = DateTime.Today;
+var message = localizer["LicenseExpired_Error", licenseExpiredAt];
 ```
 
 The following demonstrates the possible approaches to localize the string:
@@ -44,17 +41,14 @@ The following demonstrates the possible approaches to localize the string:
 ```cs
 CultureInfo.CurrentUICulture = CultureInfo.GetCulture("ru-RU");
 
-Console.WriteLine(formattedString);
-// >> Validation error ocurred: 'Email is required.'
+Console.WriteLine(message);
+// >> The license expired on 7/3/2025.
 
-Console.WriteLine(localizer[formattedString.Name]);
-// >> Ошибка валидации: '{0}'
+Console.WriteLine(localizer[message.Name]);
+// >> Срок лицензии истек {0:d}.
 
-Console.WriteLine(localizer[formattedString.Name, concreteMessage]);
-// >> Ошибка валидации: 'Email is required.'
-
-Console.WriteLine(localizer[formattedString.Name, localizer[concreteMessage.Name]]);
-// >> Ошибка валидации: 'Требуется E-mail.'
+Console.WriteLine(localizer[message.Name, licenseExpiredAt]);
+// >> Срок лицензии истек 03.07.2025.
 ```
 
 Here we see, that in order to translate neutral `LocalizedString` to any other language, we need to pass each of the parameters as well to localizer.
@@ -75,19 +69,19 @@ The code above could be rewritten as:
 ```cs
 CultureInfo.CurrentUICulture = CultureInfo.GetCulture("en-US");
 
-var concreteMessage = localizer.Create("ValidationError_RequiredEmail");
-var formattedString = localizer.Create("ValidationError_Generic", concreteMessage);
+var licenseExpiredAt = DateTime.Today;
+var message = localizer.Create("LicenseExpired_Error", licenseExpiredAt);
 ```
 
 This version of formattedString is fully localizable:
 ```cs
 CultureInfo.CurrentUICulture = CultureInfo.GetCulture("ru-RU");
 
-Console.WriteLine(formattedString);
-// >> Validation error ocurred: 'Email is required.'
+Console.WriteLine(message);
+// >> The license expired on 7/3/2025.
 
-Console.WriteLine(localizer.Format(formattedString));
-// >> Ошибка валидации: 'Требуется E-mail.'
+Console.WriteLine(localizer.Format(message));
+// >> Срок лицензии истек 03.07.2025.
 ```
 
 ## Exceptions localization
@@ -108,7 +102,7 @@ internal async Task Invoke(HttpContext httpContext)
 {
     try
     {
-        DoSomethingOrThrow();
+        CheckLicense();
     }
     catch (LocalizedException exception)
     {
@@ -131,13 +125,11 @@ internal async Task Invoke(HttpContext httpContext)
     }
 }
 
-private void DoSomethingOrThrow()
+private void CheckLicense()
 {
-    if (!EmailIsValid)
+    if (License.ExpiresAt < DateTime.Today)
     {
-        var concreteMessage = localizer.Create("ValidationError_RequiredEmail");
-        var formattedString = localizer.Create("ValidationError_Generic", concreteMessage);
-
+        var message = localizer.Create("LicenseExpired_Error", License.ExpiresAt);
         throw new DomainException(formattedString);
     }
 
