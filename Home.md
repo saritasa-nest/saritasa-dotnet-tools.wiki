@@ -15,6 +15,7 @@ Welcome to the SaritasaTools wiki!
 - [String](Common-String)
 
 ### [Domain](Domain)
+- [Localization](Domain-Localization)
 
 ### [Entity Framework](EF-Common)
 
